@@ -1064,7 +1064,6 @@ dependencies = [
  "libc",
  "log",
  "nix 0.31.3",
- "once_cell",
  "ratatui",
  "regex",
  "rstest",

@@ -22,7 +22,6 @@ evalexpr = "=11.3.1"
 hex = "0.4.3"
 log = "0.4.33"
 nix = { version = "0.31", features = ["term"] }
-once_cell = "1.21.4"
 ratatui = "0.30.2"
 regex = "1.13.1"
 tui-input = "0.15.3"

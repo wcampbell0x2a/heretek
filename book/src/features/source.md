@@ -1,52 +1,40 @@
 # Source (F9)
 
-The Source view shows syntax-highlighted source code for the current execution point, when source files are available.
+The Source view shows the source file of the current line.
 
 ![source view](../images/source_view.gif)
 
 ## Display
 
 ```
-  Source (main.c:42) (c)
-     40│  int x = 10;
-     41│  int y = 20;
-  >  42│  int z = x + y;
-     43│  printf("%d\n", z);
-     44│  return 0;
+── Source main.c:42 [c] ────────────
+    40  int x = 10;
+    41  int y = 20;
+>   42  int z = x + y;
+    43  printf("%d\n", z);
+    44  return 0;
 ```
 
-- The panel title shows the filename, line number, and detected language: `Source (main.c:42) (c)`
-- The current line is marked with `>` in green
-- Line numbers are displayed in a left column
+The title shows the file, the current line and the language. The current line has the marker `>` and a green number.
 
-## Syntax Highlighting
+The view does not scroll to the current line. If you do not see the marker, scroll to the line number in the title.
 
-Source code is syntax-highlighted using treesitter (via the `arborium` crate) with the **Ayu Dark** theme.
+The Main view also shows this panel, below the instructions.
 
-Supported languages:
-- C
-- C++
-- Rust
+## Find the source file
 
-The language is auto-detected from GDB's `show language` output.
+GDB gives heretek the path of the file when the program stops. heretek reads the file from your machine, also when you debug a remote target. If the file is not at that path, there is no source to show.
 
-## Source Detection
+## Syntax colors
 
-Source file and line information comes from GDB stop events:
-1. The `fullname` field (absolute path) from `*stopped` MI records
-2. Falls back to the `file` field if `fullname` is not available
-3. The actual file is read from disk; the source must be present on the local filesystem
-
-## In Main View
-
-When source is available, the Source panel appears as the bottom section of the Main (F1) view, below Instructions. If no source is available, the Source panel is hidden.
+heretek asks GDB for the language of the program. It has syntax colors for C, C++ and Rust, and shows other languages as plain text.
 
 ## Keybindings
 
 | Key | Action |
 |-----|--------|
-| `g` | Jump to top of file |
-| `G` | Jump to bottom of file |
+| `g` | Go to the top |
+| `G` | Go to the bottom |
 | `j` | Scroll down 1 line |
 | `k` | Scroll up 1 line |
 | `J` | Scroll down 50 lines |

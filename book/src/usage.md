@@ -40,22 +40,24 @@ Options:
           Print version
 ```
 
-## Local Session
+## Local session
 
-Run heretek to start a local GDB session:
+To start GDB on your machine, run heretek with no arguments:
 
 ```
 $ heretek
 ```
 
-## Remote Session
+## Remote session
 
-See [Remote Targets](./remote.md) for connecting to remote GDB sessions.
+To connect to GDB on another machine, see [Remote targets](./remote.md).
 
-## Command File
+## Command file
 
-Use `-c` to execute GDB commands from a file on startup. Lines starting with `#` are ignored.
+To run GDB commands from a file at startup, use `-c`:
 
 ```
 $ heretek -c my_commands.txt
 ```
+
+See [Command file](./commands.md#command-file) for the format of the file.

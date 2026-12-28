@@ -1,63 +1,70 @@
 # Hexdump (F7)
 
-The Hexdump view shows raw memory contents, color-coded, with register annotations.
+The Hexdump view shows the bytes of a memory region, and which registers point into it.
 
 ![hexdump](../images/hexdump_view.gif)
 
-## Display
+## Load memory
 
-Each row shows 16 bytes:
-
-```
-OFFSET: HH HH HH HH HH HH HH HH  HH HH HH HH HH HH HH HH | ASCII.text.. | ← $rsp(0x7fffe000)
-```
-
-- **Offset**: Address of the first byte in the row
-- **Hex bytes**: Each byte color-coded (see below)
-- **ASCII column**: Printable characters shown as-is, non-printable shown as `.`
-- **Register annotations**: If a register's value matches an address in the row, it's shown on the right as `← $regname(0xVALUE)`
-
-## Byte Color Coding
-
-| Color | Meaning |
-|-------|---------|
-| Dark gray | Null bytes (`0x00`) |
-| Blue | Printable ASCII characters |
-| Green | ASCII whitespace (space, tab, newline) |
-| Orange | ASCII control characters |
-| Yellow | Non-ASCII bytes (`>= 0x80`) |
-
-## Loading Data
-
-Ways to load memory into the hexdump:
-
-| Method | Description |
+| Method | What it loads |
 |--------|-------------|
-| `hexdump <addr> <len>` | Dump arbitrary address and length |
-| `H` key (in Hexdump view) | Load the first heap mapping |
-| `T` key (in Hexdump view) | Load the first stack mapping |
-| `H` key (in Mapping view) | Load the selected mapping |
+| `hexdump <addr> <len>` command | Any address and length |
+| `H` in this view | The heap |
+| `T` in this view | The stack |
+| `H` in the [Mapping](./mapping.md) view | The selected mapping |
 
-Address and length can be hex (`0x...`) or decimal. You can also use [heretek variables](../commands.md):
+The address and the length must be numbers, in decimal or in hexadecimal with `0x`. You cannot use a register such as `$rsp`, but you can use a [heretek variable](../commands.md#variables):
 
 ```
 hexdump $HERETEK_MAPPING_START_[heap] $HERETEK_MAPPING_LEN_[heap]
 ```
 
-## Saving to File
+The command does not open this view, so press `F7` to see the result. When the program runs again, heretek clears the hexdump.
 
-Press `S` to open the Save popup. Type a file path and press `Enter` to save the raw bytes to disk. `~/` expansion is supported.
+## Display
+
+The title shows the address of the first byte. Each row shows 16 bytes:
+
+```
+00000000: 48 65 6c 6c 6f 00 00 00 01 00 00 00 00 00 00 00 | Hello...........| ← $rsp(0x7fffffffe000)
+00000010: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................|
+*
+```
+
+- The number on the left is the offset from the first byte.
+- The text column shows `.` for a byte that is not a visible ASCII character.
+- If a register points into the row, its name and value are on the right.
+- A `*` replaces the other rows when two or more rows in sequence contain only zeros.
+
+## Colors
+
+| Color | Byte |
+|-------|---------|
+| Dark gray | Zero |
+| Blue | Visible ASCII character |
+| Green | ASCII whitespace |
+| Orange | Other ASCII control character |
+| Yellow | Not ASCII (`0x80` and higher) |
+
+## Go to an address
+
+Press `:`, type a hexadecimal address and press `Enter`. The `0x` is optional. If the address is not in the hexdump, the [Output](./output.md) view shows a message.
+
+## Save to a file
+
+Press `S`, type a file path and press `Enter`. heretek writes the bytes to the file, and replaces the file if it exists. The path can start with `~/`.
 
 ## Keybindings
 
 | Key | Action |
 |-----|--------|
-| `g` | Jump to top |
-| `G` | Jump to bottom |
-| `j` | Scroll down 1 row (16 bytes) |
+| `g` | Go to the top |
+| `G` | Go to the bottom |
+| `j` | Scroll down 1 row |
 | `k` | Scroll up 1 row |
 | `J` | Scroll down 50 rows |
 | `K` | Scroll up 50 rows |
-| `H` | Load heap into hexdump |
-| `T` | Load stack into hexdump |
-| `S` | Save hexdump to file |
+| `H` | Load the heap |
+| `T` | Load the stack |
+| `:` | Go to an address |
+| `S` | Save the bytes to a file |

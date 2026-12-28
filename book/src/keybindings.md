@@ -1,90 +1,76 @@
 # Keybindings
 
+To see the most common keys while heretek runs, press `?` in normal mode.
+
 ## Modes
 
-heretek has two input modes:
+heretek starts in **normal mode**, where keys move through the views. To type a command, press `i` to go to **editing mode**. To go back to normal mode, press `Esc`.
 
-- **Normal mode**: Navigation keys are active. This is the default.
-- **Editing mode**: Keyboard input goes to the command line.
-
-Press `i` to enter editing mode. Press `Esc` to return to normal mode.
-
-## Global Keys
-
-These work in any mode:
+## Keys in both modes
 
 | Key | Action |
 |-----|--------|
-| `Ctrl+C` | Interrupt running program (sends `-exec-interrupt`) |
-| `F1`–`F9` | Switch to corresponding tab |
-| `Enter` | Send command (editing) or repeat last command (normal) |
-| `Up` / `Down` | Navigate command history |
-| `Tab` (editing) | GDB tab completion |
-| `Tab` (normal) | Cycle to next tab |
+| `Ctrl+C` | Interrupt the program (sends `-exec-interrupt`) |
+| `F1`–`F9` | Go to a view |
+| `Up` / `Down` | Move through the command history |
+| `Enter` | Send the command, or run the last command again if the input is empty |
 
-## Normal Mode
+## Normal mode
 
 | Key | Action |
 |-----|--------|
-| `i` | Enter editing mode |
-| `q` | Open quit confirmation |
+| `i` | Go to editing mode |
+| `Tab` | Go to the next view |
+| `?` | Open or close the help |
+| `q` | Quit, after you confirm with `Enter` |
 
-## Editing Mode
-
-| Key | Action |
-|-----|--------|
-| `Esc` | Return to normal mode |
-| `Tab` | GDB tab completion |
-| `Enter` | Send command to GDB |
-
-## Navigation Keys (Normal Mode)
-
-These vim-style keys work across scrollable views:
+## Editing mode
 
 | Key | Action |
 |-----|--------|
-| `j` | Scroll / move down 1 |
-| `k` | Scroll / move up 1 |
-| `J` | Scroll / move down 50 |
-| `K` | Scroll / move up 50 |
-| `g` | Jump to top |
-| `G` | Jump to bottom |
+| `Esc` | Go back to normal mode |
+| `Tab` | Complete the command |
 
-> **Note**: `g` and `G` are available in Output, Mapping, Hexdump, Symbols, and Source views. Main and Register views only support `j/k/J/K`.
+GDB supplies the completions. If there is only one, heretek puts it in the input. If there are more, heretek lists them below the input.
 
-## View-Specific Keys
+## Scrolling
 
-### Memory Mapping (F6)
+These keys work in normal mode:
 
 | Key | Action |
 |-----|--------|
-| `H` | Open selected mapping in Hexdump |
+| `j` / `k` | Move down / up 1 line |
+| `J` / `K` | Move down / up 50 lines |
+| `g` / `G` | Go to the top / bottom |
+
+The Stack and Instructions views do not scroll. `g` and `G` do nothing in the Main and Registers views.
+
+## Mouse
+
+Click a tab to go to that view. The wheel scrolls the Main, Registers, Output, Hexdump and Source views.
+
+## Keys for one view
+
+### Mapping (F6)
+
+| Key | Action |
+|-----|--------|
+| `H` | Open the selected mapping in the Hexdump view |
 
 ### Hexdump (F7)
 
 | Key | Action |
 |-----|--------|
-| `H` | Load heap into hexdump |
-| `T` | Load stack into hexdump |
-| `S` | Save hexdump bytes to file |
+| `H` | Load the heap |
+| `T` | Load the stack |
+| `:` | Go to an address |
+| `S` | Save the bytes to a file |
 
 ### Symbols (F8)
 
 | Key | Action |
 |-----|--------|
-| `/` | Activate fuzzy search |
-| `Enter` | Disassemble selected symbol |
-| `Esc` | Close disassembly / cancel search |
-| `r` / `R` | Refresh symbol list |
-
-## Command History
-
-- Up to 100 commands are stored in history
-- `Up` / `Down` arrows navigate through previous commands
-- Pressing `Enter` with an empty input repeats the last command
-
-## Tab Completion
-
-In editing mode, press `Tab` to trigger GDB tab completion:
-- If one match: input is auto-completed
-- If multiple matches: candidates are listed above the input box
+| `/` | Search |
+| `Enter` | Disassemble the selected symbol, or finish the search |
+| `Esc` | Close the disassembly, or finish the search |
+| `r` / `R` | Load the symbols again |

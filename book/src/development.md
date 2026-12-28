@@ -1,35 +1,31 @@
 # Development
 
-All patches and merge requests are welcome!
+Patches and merge requests are welcome.
 
-## Tooling
+## Tools
 
-### Rust
+Install these tools first:
 
-This project uses the Rust compiler. Follow instructions from [Installing Rust](https://www.rust-lang.org/tools/install).
+- The Rust compiler. See [Installing Rust](https://www.rust-lang.org/tools/install).
+- `just`, which runs the recipes in the [justfile](https://github.com/wcampbell0x2a/heretek/blob/master/justfile). See [Installing Just](https://github.com/casey/just?tab=readme-ov-file#installation).
+- `gdb`, which the tests run. Install it from your package manager.
 
-### Justfile
+## Recipes
 
-This project includes a [justfile](https://github.com/wcampbell0x2a/heretek/blob/master/justfile) for ease of development. See [Installing Just](https://github.com/casey/just?tab=readme-ov-file#installation).
-
-## Building
+To build heretek, run:
 
 ```console
 $ just build
 ```
 
-## Testing
-
-Testing requires `gdb`. Install from your package manager.
+To run the tests, run:
 
 ```console
 $ just test
 ```
 
-## Linting
+To format the code and run clippy, run:
 
 ```console
 $ just lint
 ```
-
-See the [justfile](https://github.com/wcampbell0x2a/heretek/blob/master/justfile) for more recipes.

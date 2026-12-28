@@ -1,23 +1,19 @@
 # Backtrace
 
-The backtrace panel is not a standalone tab; it appears automatically between the main content area and the output strip whenever backtrace data is available.
+The Backtrace panel shows the call stack. It has no tab of its own. After the program stops for the first time, it appears above the output in each view except Output.
 
 ## Display
 
-Each frame in the call stack is shown as:
+Each line shows an address and its function, and the current function is first:
 
 ```
-  0x00401238 → main
-  0x7ffff7a2d840 → __libc_start_main
-  0x00401060 → _start
+  00401238 → main
+  7ffff7a2d840 → __libc_start_main
+  00401060 → _start
 ```
 
-- **Addresses** are shown in purple
-- **Function names** are shown in orange
-- Unknown functions display as `??`
+GDB gives the name `??` to a function that it does not know.
 
-## Behavior
+The panel has one line for each frame, so a deep call stack leaves less space for the view above it.
 
-- The backtrace is populated from `-stack-list-frames`, which is queried automatically every time the program stops
-- The panel height adjusts to fit the number of frames
-- When the program is running (no stop event), the backtrace panel disappears
+heretek reads the frames each time the program stops. While the program runs, the panel shows the frames of the last stop.

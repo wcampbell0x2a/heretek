@@ -1,31 +1,26 @@
 # Output (F5)
 
-The Output view shows all GDB output and commands in a scrollable log.
+The Output view shows your commands, the output of GDB and the output of the program.
 
 ## Display
 
-- **Mini strip**: In all non-Output views, the last 10 lines of output are shown in a strip at the bottom, always auto-scrolled to the latest output
-- **Full view (F5)**: The entire output history is shown in a scrollable, full-screen view
+The other views show the last 9 lines at the bottom of the screen. Press `F5` to see all lines. When there is a new line, the view scrolls to it.
 
-## Content
+A prefix shows where some lines come from:
 
-The output panel shows:
-- Commands you type, echoed back
-- GDB stdout responses
-- heretek messages, prefixed with `h>` (e.g., `h> hexdump successfully written to /tmp/dump`)
+| Prefix | Source |
+|--------|--------|
+| `h>` | heretek, such as `h> -gdb-set mi-async on` |
+| `p>` | The stdout and stderr of the program, in blue |
 
-Some GDB output is filtered and not shown:
-- Memory map parsing output
-- Endianness detection messages
-- Language detection messages
-- Symbol list accumulation output
+heretek sends some commands to GDB for its own use, such as the one that reads the memory mappings. It does not show the output of those commands.
 
 ## Keybindings
 
 | Key | Action |
 |-----|--------|
-| `g` | Jump to top |
-| `G` | Jump to bottom |
+| `g` | Go to the top |
+| `G` | Go to the bottom |
 | `j` | Scroll down 1 line |
 | `k` | Scroll up 1 line |
 | `J` | Scroll down 50 lines |

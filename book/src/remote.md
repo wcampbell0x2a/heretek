@@ -1,30 +1,26 @@
-# Remote Targets
+# Remote targets
 
-heretek connects to remote GDB sessions without requiring `gdbserver`. Many embedded and vendor-shipped environments have broken or missing `gdbserver` binaries, but heretek works around this using only `gdb`, `nc`, `cat`, and `mkfifo`.
+heretek can debug a program on another machine without `gdbserver`. The remote machine needs only `gdb`, `nc`, `cat` and `mkfifo`.
 
-## Setting Up the Remote Side
+## Start GDB on the remote machine
 
-On the remote target, set up a pipe and start GDB listening over netcat:
+Run these commands on the remote machine:
 
 ```
 $ mkfifo gdb_pipe
 $ cat gdb_pipe | gdb --interpreter=mi | nc -l -p 12345 > gdb_pipe
 ```
 
-This creates a bidirectional pipe between GDB's MI interface and a network socket on port 12345.
+`nc` listens on port 12345 and sends the output of GDB to heretek. It writes the commands from heretek into `gdb_pipe`, and GDB reads them from there.
 
-## Connecting from heretek
+The connection has no password and no encryption. Anyone who can connect to the port can control GDB, so use a network that you trust.
 
-On your local machine, connect to the remote session:
+## Connect from your machine
 
-```
-$ heretek --remote <host>:<port>
-```
-
-For example:
+Pass the IP address and the port of the remote machine:
 
 ```
 $ heretek --remote 192.168.1.100:12345
 ```
 
-heretek will connect to the remote GDB session and display the TUI dashboard as if it were a local session.
+heretek does not resolve host names, so you must use an IP address.

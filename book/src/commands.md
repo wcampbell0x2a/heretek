@@ -1,82 +1,74 @@
-# Commands and Variables
+# Commands and variables
 
-heretek intercepts some commands and translates them to GDB MI commands. All other input is passed directly to GDB.
+You can type any GDB command, such as `break main`, `info registers` or `x/10x $rsp`. heretek changes a few commands before it sends them, and sends all others to GDB as you typed them.
 
-## Intercepted Commands
+## Commands that heretek changes
 
-These common GDB commands are intercepted and translated to their MI equivalents for proper async handling:
+GDB has a machine interface (MI) for programs that control it. heretek replaces these commands with their MI form, so that you can interrupt the program while it runs:
 
 | You type | heretek sends | Notes |
 |----------|---------------|-------|
-| `r`, `run` | `-exec-run` | Also sets `mi-async on` and Intel syntax |
+| `r`, `run` | `-exec-run` | Also turns on `mi-async` and Intel syntax |
 | `c`, `continue` | `-exec-continue` | |
 | `si`, `stepi` | `-exec-step-instruction` | |
 | `ni`, `nexti` | `-exec-next-instruction` | |
-| `s`, `step` | `-exec-step` | |
+| `step` | `-exec-step` | |
 | `n`, `next` | `-exec-next` | |
-| `finish`, `fin` | `-exec-finish` | |
-| `until <loc>` | passed through | Marks program as executing |
-| `attach <pid>` | passed through | Also sets Intel syntax |
-| `file <path>` | passed through | Extracts and saves filepath |
-| `hexdump <addr> <len>` | `-data-read-memory-bytes` | Switches to Hexdump view |
+| `fin`, `finish` | `-exec-finish` | |
+| `hexdump <addr> <len>` | `-data-read-memory-bytes` | Loads the [Hexdump](./features/hexdump.md) view |
 
-All other commands (e.g., `break main`, `info registers`, `x/10x $rsp`) are sent directly to GDB.
+A command in this table that has no `<addr>` must match exactly. For example, heretek sends `run arg1` and `next 5` to GDB as you typed them.
 
-## Arithmetic Expressions
+heretek sends these commands with no change, but also does something else:
 
-Parenthesized expressions are evaluated before sending to GDB. This lets you do inline math:
+| You type | What heretek also does |
+|----------|------------------------|
+| `until <loc>` | Shows the program as running |
+| `attach <pid>` | Shows the program as running, and turns on Intel syntax |
+| `file <path>` | Saves the path, to find which mappings belong to the program |
+
+## Arithmetic expressions
+
+heretek calculates an expression in parentheses before it sends the command. For example, this command reads `0x1200` bytes from the start of the heap:
 
 ```
 hexdump $HERETEK_MAPPING_START_[heap] (0x1000 + 0x200)
 ```
 
-The `(0x1000 + 0x200)` is evaluated to `0x1200` before the command is processed.
+This applies to all commands, and heretek removes the parentheses even if it cannot calculate the expression. Thus a command with a cast or a function call, such as `print (int)$rax`, does not reach GDB as you typed it.
 
 ## Variables
 
-For all commands, the following heretek variables are resolved and expanded before sending to GDB.
+heretek replaces these variables with a number before it sends the command:
 
-### `$HERETEK_MAPPING_START_{index}_{section}`
+| Variable | Value |
+|----------|-------|
+| `$HERETEK_MAPPING_START_{index}_{path}` | Start address of the mapping |
+| `$HERETEK_MAPPING_END_{index}_{path}` | End address of the mapping |
+| `$HERETEK_MAPPING_LEN_{index}_{path}` | Length of the mapping |
 
-Resolve the start address of the mapping that fits `section`. The `index` is optional.
+`{path}` must be the same as the full text in the `Path` column of the [Mapping](./features/mapping.md) view. For example, `$HERETEK_MAPPING_START_[heap]` is the start of the heap.
 
-For example, `$HERETEK_MAPPING_START_[heap]` resolves the start of the heap mapping.
-
-To pick a specific entry when multiple mappings match, use the index. For example, `$HERETEK_MAPPING_START_1_a.out` picks the second (1th) `a.out` mapping:
+`{index}` is optional. It starts at 0 and selects one mapping if more than one has the same path. For example, a program can have these mappings:
 
 ```
-Start Address        End Address          Size                 Offset               Permissions          Path
-0x00400000           0x00401000           0x00001000           0x00000000           r--p                 a.out
-0x00401000           0x00479000           0x00078000           0x00001000           r-xp                 a.out
+Start Address      End Address        Size         Offset       Perms       Path
+0x00400000         0x00401000         0x00001000   0x00000000   r--p        /tmp/a.out
+0x00401000         0x00479000         0x00078000   0x00001000   r-xp        /tmp/a.out
 ```
 
-This would resolve to `0x00401000`.
+`$HERETEK_MAPPING_START_1_/tmp/a.out` selects the second one, so its value is `0x00401000`.
 
-### `$HERETEK_MAPPING_END_{index}_{section}`
+## Command history
 
-Resolve the end address of the mapping that fits `section` at an optional `index`.
+heretek keeps the last 100 commands, including those from a command file. Press `Up` and `Down` to move through them. To run the last command again, press `Enter` when the input is empty.
 
-For example, `$HERETEK_MAPPING_END_[heap]`.
+## Command file
 
-### `$HERETEK_MAPPING_LEN_{index}_{section}`
-
-Resolve the length of the mapping that fits `section` at an optional `index`.
-
-For example, `$HERETEK_MAPPING_LEN_[heap]`.
-
-## Command History
-
-- Up to 100 commands are stored in history
-- Navigate with `Up` / `Down` arrow keys
-- Press `Enter` on an empty input to repeat the last command
-- Commands from `--cmds` file are also added to history
-
-## Command File (`-c`)
-
-Use the `-c` flag to execute commands from a file on startup:
+To run commands from a file at startup, use `-c`:
 
 ```
 $ heretek -c commands.txt
 ```
 
-The file is read line by line. Lines starting with `#` are treated as comments and skipped. Each command is processed through the same pipeline as interactive input (variable expansion, expression evaluation, command interception).
+heretek runs the file one line at a time, as if you typed each line. It ignores a line that starts with `#`.

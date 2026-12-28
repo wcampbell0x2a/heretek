@@ -1,10 +1,10 @@
 # Introduction
 
-**heretek** is a GDB TUI Dashboard inspired by `gef`, designed to seamlessly connect to remote targets even without a functioning `gdbserver`.
+**heretek** is a GDB TUI dashboard inspired by `gef`. It can debug a remote target that has no working `gdbserver`.
 
-- **No python requirements**: Many vendors ship `gdb` without python support. heretek ships a single statically-linked musl binary.
-- **Architecture agnostic**: heretek only uses information given by `gdb`, no extra code required!
-- **No gdbserver requirements**: Many vendors ship invalid `gdbserver` binaries. heretek works on remote targets with just `gdb`, `nc`, `cat`, and `mkfifo`. No more wrestling with invalid or missing `gdbserver` binaries.
+- **No Python**: Many vendors ship a `gdb` that has no Python support, so heretek does not use it. The release binary is one static musl file.
+- **Any architecture**: heretek gets all of its information from `gdb`, so it has no code for a specific architecture.
+- **No gdbserver**: Many vendors ship a `gdbserver` that does not work. A remote target needs only `gdb`, `nc`, `cat` and `mkfifo`.
 
 ![screenshot](images/readme.gif)
 

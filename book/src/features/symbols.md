@@ -1,12 +1,10 @@
 # Symbols (F8)
 
-The Symbols view lists all function symbols in the loaded binary, with fuzzy search and inline disassembly.
+The Symbols view lists the functions of the program. You can search the list and disassemble a function.
 
 ![symbols view](../images/symbols_view.gif)
 
-## Symbol List
-
-When you first switch to the Symbols tab, heretek runs `info functions` to populate the symbol list. Each symbol is shown with its address and name:
+## Symbol list
 
 ```
 Address            Name
@@ -15,56 +13,45 @@ Address            Name
 0x0000000000401080 helper_function
 ```
 
-- Header row in blue
-- Selected row highlighted in orange + bold
-- Vertical scrollbar on the right
+heretek runs `info functions` to fill the list when you press `F8` and the list is empty. If you open the view with `Tab` or the mouse, press `r` to fill it.
 
-## Fuzzy Search
+Press `r` again after GDB loads new symbols, such as those of a shared library.
 
-Press `/` to activate the search bar at the bottom of the panel.
+## Search
 
-- Search is fuzzy: all characters of your search term must appear in order in the symbol name, but don't need to be consecutive
-- The filter is applied live as you type
-- Press `Enter` to finish searching (filter stays active)
-- Press `Esc` to cancel the search
-- The title shows the active filter: `Symbols - Filtered: "main"`
-- Press `/` again to start a new search (clears the old filter)
+Press `/` and type a part of the name. The list changes as you type.
 
-## Inline Disassembly
+A name matches if it contains your characters in the same order, with or without others between them. For example, `hlpf` matches `helper_function`. The search ignores case, and an exact match is first in the list.
 
-Press `Enter` on a selected symbol to disassemble it. The view splits into two panels:
+Press `Enter` or `Esc` to finish the search. The list stays filtered, and the title shows the filter. To clear the filter, press `/` and then `Enter`.
+
+## Disassembly
+
+Select a function and press `Enter` to see its instructions next to the list:
 
 ```
-┌──────────────────┬──────────────────────────────────┐
-│  Symbol List     │  Disassembly: main               │
-│  (30% width)     │  (70% width)                     │
-│                  │                                  │
-│ > main           │  0x401030  push   rbp            │
-│   helper_func    │  0x401031  mov    rbp, rsp       │
-│   _start         │  0x401034  sub    rsp, 0x10      │
-│                  │  0x401038  mov    eax, 0x0        │
-└──────────────────┴──────────────────────────────────┘
+── Symbols ──────────── ── Disassembly main ────────────────
+Address            Name Address            Instruction
+0x0000000000401000 _st… 0x0000000000401030 push   rbp
+0x0000000000401030 main 0x0000000000401031 mov    rbp,rsp
+0x0000000000401080 hel… 0x0000000000401034 sub    rsp,0x10
 ```
 
-- The disassembly panel shows the function's instructions (up to 500 bytes)
-- Scroll keys (`j/k/J/K/g/G`) control the disassembly panel when it's open
-- Press `Esc` to close the disassembly and return to the symbol list
+heretek disassembles 500 bytes from the start of the function. It thus cuts off a longer function, and shows the code that follows a shorter one.
 
-## Refresh
-
-Press `r` or `R` to re-run `info functions` and refresh the symbol list. Useful after loading new symbols or shared libraries.
+While the disassembly is open, the scroll keys move it and not the list. Press `Esc` to close it.
 
 ## Keybindings
 
 | Key | Action |
 |-----|--------|
-| `g` | Jump to top |
-| `G` | Jump to bottom |
-| `j` | Move selection / scroll down 1 |
-| `k` | Move selection / scroll up 1 |
-| `J` | Move down / scroll 50 |
-| `K` | Move up / scroll 50 |
-| `/` | Activate fuzzy search |
-| `Enter` | Disassemble selected symbol |
-| `Esc` | Close disassembly / cancel search |
-| `r` / `R` | Refresh symbol list |
+| `g` | Go to the top |
+| `G` | Go to the bottom |
+| `j` | Move down 1 |
+| `k` | Move up 1 |
+| `J` | Move down 50 |
+| `K` | Move up 50 |
+| `/` | Search |
+| `Enter` | Disassemble the selected function, or finish the search |
+| `Esc` | Close the disassembly, or finish the search |
+| `r` / `R` | Load the symbols again |

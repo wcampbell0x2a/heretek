@@ -1,34 +1,25 @@
 # Instructions (F4)
 
-The Instructions view shows disassembled code around the current program counter (`$pc`).
+The Instructions view shows the disassembly around the program counter (`$pc`).
 
 ![instructions view](../images/instructions_view.gif)
 
 ## Display
 
-Instructions are shown as a table with three columns:
-
 ```
-  Address          Function+Offset    Instruction
-  0x00401234       main+0             push   rbp
-  0x00401235       main+1             mov    rbp, rsp
->>0x00401238       main+4             sub    rsp, 0x10     ← current $pc
-  0x0040123c       main+8             mov    eax, 0x0
+── Instructions main ───────────────────────
+  0x401825         main+00   push   rbp
+  0x401826         main+01   mov    rbp,rsp
+>>0x401829         main+04   sub    rsp,0x40
+  0x40182d         main+08   mov    QWORD PTR [rbp-0x8],0x11111111
 ```
 
-- The current instruction (`$pc`) is highlighted in green with a `>>` marker
-- Instructions before `$pc` are shown in white
-- Addresses and function+offset are shown in purple
-- The panel title shows the current function name: `Instructions (main)`
+- The title shows the current function.
+- The columns are the address, the function with a hexadecimal offset, and the instruction.
+- The instruction at `$pc` is green and has the marker `>>`.
 
-## Disassembly Range
-
-heretek disassembles a window around `$pc`:
-- 5 instructions before `$pc`
-- 10 instructions after `$pc`
-
-The view auto-scrolls to keep `$pc` visible.
+heretek disassembles from 40 bytes before `$pc` to 120 bytes after it. The view starts five instructions before `$pc`, and it does not scroll.
 
 ## Syntax
 
-Intel syntax is used by default; heretek sends `set disassembly-flavor intel` to GDB when a program is run or attached.
+heretek sets GDB to Intel syntax when you use `run` or `attach`. To use AT&T syntax, run `set disassembly-flavor att` after that.

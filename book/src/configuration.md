@@ -1,6 +1,12 @@
 # Configuration
 
-## Environment Variables
+heretek reads these environment variables:
 
-- `RUST_LOG`: Control log level. Use with `--log-path` to write logs to a file.
-- `NO_COLOR`: Disable TUI colors.
+- `RUST_LOG` sets the log level, which is `info` by default. heretek writes a log only if you also pass `--log-path`.
+- `NO_COLOR` turns off the colors of the TUI.
+
+For example, to write a debug log to a file, run:
+
+```
+$ RUST_LOG=debug heretek --log-path heretek.log
+```

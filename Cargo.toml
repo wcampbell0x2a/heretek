@@ -17,7 +17,8 @@ clap = { version = "4.6.6", features = ["derive"] }
 clap-cargo = "0.18.0"
 deku = { version = "0.20.3", default-features = false, features = ["alloc", "std"] }
 env_logger = "0.11.11"
-evalexpr = "13.1.0"
+# Versions 12.0.0 and later are AGPL-3.0-only, so we stay on the last MIT release.
+evalexpr = "=11.3.1"
 hex = "0.4.3"
 log = "0.4.33"
 nix = { version = "0.31", features = ["term"] }

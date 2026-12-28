@@ -1,0 +1,18 @@
+[workspace]
+git_tag_name = "v{{ version }}"
+git_release_draft = false
+semver_check = true
+pr_labels = ["release"]
+
+# We write the entries of CHANGELOG.md by hand under "Unreleased", so a release
+# adds only its heading. With `trim` on, the heading loses its newline and joins
+# the line that comes next.
+[changelog]
+trim = false
+body = """
+## [{{ version }}]{%- if release_link -%}({{ release_link }}){% endif %} - {{ timestamp | date(format="%Y-%m-%d") }}
+"""
+
+[[package]]
+name = "heretek"
+changelog_path = "./CHANGELOG.md"

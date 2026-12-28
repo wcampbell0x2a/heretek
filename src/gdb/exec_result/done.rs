@@ -127,10 +127,8 @@ mod tests {
 
         exec_result_done(&mut state, &kv, &mut current_map, &mut current_symbols);
 
-        assert_eq!(state.completions.len(), 3);
-        assert!(state.completions.contains(&"break".to_string()));
-        assert!(state.completions.contains(&"bt".to_string()));
-        assert!(state.completions.contains(&"backtrace".to_string()));
+        state.completions.sort_unstable();
+        assert_eq!(state.completions, ["backtrace", "break", "bt"]);
     }
 
     #[test]

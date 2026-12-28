@@ -5,6 +5,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.9.1](https://github.com/wcampbell0x2a/heretek/compare/v0.9.0...v0.9.1) - 2026-12-28
+- Fix the license of compiled binaries [#231](https://github.com/wcampbell0x2a/heretek/issues/231)
+  - `evalexpr` 12.0.0 and later are AGPL-3.0-only, so binaries of `heretek` 0.1.0 to 0.9.0 also had to follow AGPL-3.0.
+  - Pin `evalexpr` to 11.3.1, the last MIT release.
+- Correct the book where it did not match the program, and add the `?` and `:` keys and the mouse support.
+- Remove the book and the images from the published crate to make the download smaller.
+- Remove the unused `once_cell` dependency.
+
 ## [0.9.0] - 2026-08-16
 - UI improvements
   - Add a bottom status bar indicating the heretek state and the gdb state.

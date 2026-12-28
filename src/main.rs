@@ -2057,6 +2057,10 @@ mod tests {
         let from = format!("0x{:02x}", registers[6].deref.map[1]);
         let output = output.replace(&from, "<rbp_2>");
 
+        // The title is centered, so the length of the version also changes the border
+        let title = Regex::new(r"─+ heretek v\S+ ─+").unwrap();
+        let output = title.replace(&output, "─ heretek v<version> ─");
+
         assert_snapshot!(output);
     }
 
